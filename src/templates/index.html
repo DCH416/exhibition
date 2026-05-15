@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV 数据分析工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>CSV 数据分析工具</h1>
+            <p class="subtitle">上传 CSV 文件，自动完成清洗、统计、可视化并生成报告</p>
+        </header>
+
+        <section class="upload-section card">
+            <h2>上传文件</h2>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <p>拖拽 CSV 文件到此处，或点击选择文件</p>
+                <input type="file" id="fileInput" accept=".csv" hidden>
+                <button class="btn btn-primary" id="selectBtn">选择文件</button>
+                <p class="file-info" id="fileInfo"></p>
+            </div>
+            <button class="btn btn-success" id="processBtn" disabled>开始处理</button>
+        </section>
+
+        <section class="progress-section card" id="progressSection" style="display:none">
+            <h2>处理进度</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">正在处理...</p>
+        </section>
+
+        <section class="result-section" id="resultSection" style="display:none">
+            <div class="card">
+                <h2>清洗报告</h2>
+                <ul class="log-list" id="cleaningLog"></ul>
+            </div>
+
+            <div class="card">
+                <h2>基础统计</h2>
+                <div id="statsContent"></div>
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+
+            <div class="card">
+                <h2>可视化图表</h2>
+                <div class="charts-grid" id="chartsGrid"></div>
+            </div>
+
+            <div class="card">
+                <h2>预览清洗后数据</h2>
+                <div class="table-wrapper" id="previewTable"></div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" id="reportBtn">查看完整报告</button>
+                <button class="btn btn-secondary" id="downloadBtn">下载清洗数据</button>
+                <button class="btn btn-info" id="historyBtn">查看处理历史</button>
+            </div>
+        </section>
+
+        <section class="history-section card" id="historySection" style="display:none">
+            <h2>处理历史</h2>
+            <div id="historyContent"></div>
+            <button class="btn btn-danger" id="clearMemoryBtn">清除记忆</button>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
